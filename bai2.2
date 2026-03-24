@@ -1,0 +1,65 @@
+def product(M, N):
+    R = [[0, 0], [0, 0]]
+    for i in range(2):
+        for j in range(2):
+            for k in range(2):
+                R[i][j] += M[i][k] * N[k][j]
+    return R
+
+
+def add(M, N):
+    R = [[0, 0], [0, 0]]
+    for i in range(2):
+        for j in range(2):
+            R[i][j] = M[i][j] + N[i][j]
+    return R
+
+
+def scalar_mul(k, M):
+    R = [[0, 0], [0, 0]]
+    for i in range(2):
+        for j in range(2):
+            R[i][j] = k * M[i][j]
+    return R
+
+
+def compute(n):
+    A = [[3, -4], [2, -1]]
+    B = [[2, -3], [1, 4]]
+
+    # vì X1 = A - B√13
+    An = A
+    Bn = scalar_mul(-1, B)
+
+    # nếu n = 1 thì trả luôn
+    if n == 1:
+        return An, Bn
+
+    for i in range(1, n):
+        AA = product(An, A)
+        BB = product(Bn, B)
+        AB = product(An, B)
+        BA = product(Bn, A)
+
+        next_An = add(AA, scalar_mul(-13, BB))
+        next_Bn = add(BA, AB)
+
+        An = next_An
+        Bn = next_Bn
+
+    return An, Bn
+
+
+def print_matrix(M):
+    for row in M:
+        print(row)
+
+
+n = int(input("Nhap n: "))
+An, Bn = compute(n)
+
+print("A_n la:")
+print_matrix(An)
+
+print("B_n la:")
+print_matrix(Bn)
